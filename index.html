@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroSmart Hydrophonics</title>
+  <link rel="stylesheet" href="mainstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap" rel="stylesheet" />
+  <style>
+    h1,
+    h2 {
+      font-family: 'Yeseva One', cursive;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Hydrophonics</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><button id="btnArticle">Article</button></li>
+        <li><button id="btnTable">Table</button></li>
+        <li><button id="btnChart">Chart</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <aside id="sidebar">
+      <button id="toggleSidebar">Toggle Sidebar</button>
+    </aside>
+
+    <main id="articleMain" class="page">
+      <section>
+        <h1>Hydrophonics Monitoring</h1>
+        <p>
+          Hydrophonics is a precision monitoring system designed to optimize hydroponic farming by tracking key
+          environmental parameters in real time. It empowers growers with data-driven insights to maintain ideal
+          conditions for plant growth, ensuring healthier crops and higher yields.
+        </p>
+
+        <h2>What Is Hydroponics?</h2>
+        <p>
+          Hydroponics is a method of growing plants without soil, using nutrient-rich water solutions. Roots are
+          suspended in water or inert mediums like coconut coir or perlite, allowing for direct nutrient absorption.
+          This technique conserves water, accelerates growth, and enables farming in areas with poor soil quality.
+        </p>
+
+        <h2>Why Hydroponics Matters</h2>
+        <ul>
+          <li><strong>Water Efficiency:</strong> Uses up to 90% less water than traditional farming.</li>
+          <li><strong>Space Saving:</strong> Ideal for vertical farming and urban agriculture.</li>
+          <li><strong>Faster Growth:</strong> Plants grow 30–50% faster due to direct nutrient access.</li>
+          <li><strong>Fewer Pests:</strong> Controlled environments reduce pest and disease risks.</li>
+          <li><strong>Year-Round Production:</strong> Indoor systems allow continuous harvests regardless of season.
+          </li>
+        </ul>
+
+        <h2>Key Parameters Monitored by Hydrophonics</h2>
+        <p>Each parameter plays a vital role in plant health and productivity:</p>
+
+        <ul>
+          <li><strong>Temperature (°C):</strong> Measures ambient air temperature. Ideal range varies by crop but
+            typically 18–26°C. Monitored using digital thermometers or sensors.</li>
+          <li><strong>Soil Moisture (%):</strong> Indicates water content in the growing medium. Measured with
+            capacitive or resistive moisture sensors. Helps prevent over- or under-watering.</li>
+          <li><strong>pH Level:</strong> Reflects acidity or alkalinity of the nutrient solution. Most crops prefer pH
+            5.5–6.5. Measured using pH probes or test strips.</li>
+          <li><strong>Light Intensity (lux):</strong> Gauges the amount of light available for photosynthesis. Measured
+            with lux meters or photodiodes. Crucial for growth rate and flowering.</li>
+        </ul>
+
+        <p>
+          By continuously tracking these metrics, HydroSmart enables growers to make informed adjustments, automate
+          irrigation and lighting, and prevent crop stress before it occurs.
+        </p>
+
+        <h2>Conclusion</h2>
+        <p>
+          Hydroponics represents the future of sustainable agriculture, and Hydrophonics brings that future into focus.
+          With real-time monitoring and actionable insights, growers can cultivate smarter, faster, and greener.
+        </p>
+      </section>
+    </main>
+
+    <main id="tableMain" class="page hidden">
+      <section>
+        <h2>Crop Data Table</h2>
+        <table id="cropTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Date</th>
+              <th>Temperature (°C)</th>
+              <th>pH Level</th>
+              <th>Light Intensity (lux)</th>
+              <th>Soil Moisture (%)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <main id="chartMain" class="page hidden">
+      <section id="chart">
+        <div class="chart-header">
+          <h2>Crop Data Visualization</h2>
+          <div id="parameterSelectorGroup" class="radio-group">
+            <label>
+              <input type="radio" name="parameter" value="all" checked>
+              <span>All</span>
+            </label>
+            <label>
+              <input type="radio" name="parameter" value="temperature">
+              <span>Temperature</span>
+            </label>
+            <label>
+              <input type="radio" name="parameter" value="moisture">
+              <span>Moisture</span>
+            </label>
+            <label>
+              <input type="radio" name="parameter" value="ph">
+              <span>pH</span>
+            </label>
+            <label>
+              <input type="radio" name="parameter" value="light">
+              <span>Light</span>
+            </label>
+          </div>
+        </div>
+        <div id="cropChart"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Hydrophonics</p>
+  </footer>
+
+  <script src="apexcharts.min.js"></script>
+  <script src="mainscript.js"></script>
+</body>
+
+</html>
