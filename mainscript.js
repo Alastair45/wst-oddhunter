@@ -17,10 +17,14 @@ function showPage(id) {
 
   chartPageVisible = id === 'chartMain';
   if (chartPageVisible && chartDataReady) {
+    if (apexChartInstance) {
+      apexChartInstance.destroy();
+      apexChartInstance = null;
+    }
     renderChart();
     updateSummaryBoxes();
   }
-}
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   const toggleBtn = document.getElementById('toggleSidebar');
@@ -28,6 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const sidebar = document.getElementById('sidebar');
     sidebar?.classList.toggle('sidebar-collapsed');
     toggleBtn.classList.toggle('active');
+  });
+
+  document.getElementById('parameterSelectorGroup')?.addEventListener('change', () => {
+    if (chartPageVisible && chartDataReady) {
+      renderChart();
+    }
   });
 
   document.getElementById('btnArticle')?.addEventListener('click', () => showPage('articleMain'));
