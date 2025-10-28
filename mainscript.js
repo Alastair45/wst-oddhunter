@@ -24,18 +24,22 @@ function showPage(id) {
     renderChart();
     updateSummaryBoxes();
   }
-};
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const toggleBtn = document.getElementById('toggleSidebar');
   toggleBtn?.addEventListener('click', () => {
     const sidebar = document.getElementById('sidebar');
-    sidebar?.classList.toggle('sidebar-collapsed');
+    sidebar?.classList.toggle('sidebar-visible');
     toggleBtn.classList.toggle('active');
   });
 
   document.getElementById('parameterSelectorGroup')?.addEventListener('change', () => {
     if (chartPageVisible && chartDataReady) {
+      if (apexChartInstance) {
+        apexChartInstance.destroy();
+        apexChartInstance = null;
+      }
       renderChart();
     }
   });
@@ -50,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function loadEmbeddedXMLData() {
   const xmlString = `
-  <crop name="pechay">
+    <crop name="pechay">
     <entry><time>06:00</time><date>2025-10-27</date><temperature>24.5</temperature><ph>6.2</ph><light>1500</light><moisture>55</moisture></entry>
     <entry><time>07:00</time><date>2025-10-27</date><temperature>23.8</temperature><ph>6.0</ph><light>1200</light><moisture>52</moisture></entry>
     <entry><time>08:00</time><date>2025-10-27</date><temperature>25.2</temperature><ph>6.3</ph><light>1650</light><moisture>58</moisture></entry>
@@ -72,7 +76,6 @@ function loadEmbeddedXMLData() {
     <entry><time>00:00</time><date>2025-10-28</date><temperature>18.0</temperature><ph>5.7</ph><light>1120</light><moisture>55</moisture></entry>
     <entry><time>01:00</time><date>2025-10-28</date><temperature>18.3</temperature><ph>6.2</ph><light>1180</light><moisture>53</moisture></entry>
   </crop>
-
   `;
 
   const data = new window.DOMParser().parseFromString(xmlString, 'text/xml');
@@ -221,6 +224,7 @@ function updateSummaryBoxes() {
       ${checkRange(avgLight, 1000, 2000) ? 'Light OK' : 'Light Off'}
     </p>
   `;
-  phLightBox.className = `summary-box ${checkRange(avgPH, 5.5, 6.5) && checkRange(avgLight, 1000, 2000) ? 'pass' : 'fail'
-    }`;
+  phLightBox.className = `summary-box ${
+    checkRange(avgPH, 5.5, 6.5) && checkRange(avgLight, 1000, 2000) ? 'pass' : 'fail'
+  }`;
 }
