@@ -1,3 +1,4 @@
+/* Base styles */
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
@@ -6,14 +7,19 @@ body {
   overflow: hidden;
 }
 
+h1, h2 {
+  font-family: 'Yeseva One', cursive;
+}
+
+/* Header */
 header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  height: 80px;
   background-color: #2e8b57;
   color: white;
-  padding: 1rem;
-  height: 80px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   position: fixed;
   top: 0;
   left: 0;
@@ -21,10 +27,55 @@ header {
   z-index: 1000;
 }
 
-header h1 {
-  margin: 0;
+/* Header left group */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
+/* Heading */
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 0.5rem;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Navigation */
 .nav-links {
   list-style: none;
   display: flex;
@@ -48,6 +99,7 @@ header h1 {
   background-color: #3a918d;
 }
 
+/* Footer */
 footer {
   background-color: #2e8b57;
   color: white;
@@ -57,24 +109,40 @@ footer {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 60px;
+  height: 40px;
   z-index: 1000;
 }
 
+/* Layout container */
 .container {
   display: flex;
-  margin-top: 80px;
-  margin-bottom: 60px;
-  height: calc(100vh - 140px);
+  position: fixed;
+  top: 80px;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  overflow: hidden;
 }
 
-aside {
-  width: 200px;
+/* Sidebar */
+aside#sidebar {
+  width: 160px;
   background-color: #a0d6b4;
   padding: 1rem;
   overflow-y: auto;
+  border-right: 2px solid #2e8b57;
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  transform: translateX(0);
+  z-index: 999;
 }
 
+/* Sidebar collapsed */
+aside#sidebar.sidebar-collapsed {
+  transform: translateX(-100%);
+}
+
+/* Main content */
 main.page {
   flex: 1;
   padding: 2rem;
@@ -86,6 +154,7 @@ section {
   margin-bottom: 2rem;
 }
 
+/* Table */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -103,12 +172,14 @@ th {
   color: white;
 }
 
+/* Chart container */
 canvas {
   background-color: #e0ffff;
   border: 1px solid #ccc;
   max-width: 100%;
 }
 
+/* Buttons */
 button {
   margin: 1rem 0;
   padding: 0.5rem 1rem;
@@ -125,10 +196,12 @@ button:hover {
   background-color: #3a918d;
 }
 
+/* Page visibility */
 .hidden {
   display: none;
 }
 
+/* Chart header */
 .chart-header {
   display: flex;
   justify-content: space-between;
@@ -136,6 +209,7 @@ button:hover {
   margin-bottom: 1rem;
 }
 
+/* Radio selector group */
 .radio-group {
   display: flex;
   flex-wrap: wrap;
@@ -193,6 +267,7 @@ button:hover {
   font-weight: 600;
 }
 
+/* Dropdown (if used) */
 #parameterSelector {
   padding: 0.5rem;
   font-size: 1rem;
@@ -200,4 +275,55 @@ button:hover {
   border-radius: 5px;
   background-color: #e6f4f1;
   color: #2e8b57;
+}
+
+/* Summary boxes layout */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.summary-box {
+  background-color: #d0f0c0;
+  border: 2px solid #2e8b57;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(46, 139, 87, 0.2);
+}
+
+.summary-box h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #2e8b57;
+}
+
+.summary-box ul {
+  padding-left: 1rem;
+}
+
+.summary-box li {
+  margin-bottom: 0.5rem;
+}
+
+.summary-box.pass {
+  border-color: #48a9a6;
+  background-color: #e6f4f1;
+}
+
+.summary-box.fail {
+  border-color: #d9534f;
+  background-color: #fbeaea;
+}
+
+.summary-box.optimal {
+  background-color: #f0fff0;
+  border-style: dashed;
+}
+
+@media (max-width: 600px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
 }

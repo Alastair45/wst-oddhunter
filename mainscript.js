@@ -11,21 +11,23 @@ const chartData = {
 };
 
 function showPage(id) {
-  console.log(`Switching to: ${id}`);
-
   document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
   const target = document.getElementById(id);
   if (target) target.classList.remove('hidden');
 
   chartPageVisible = id === 'chartMain';
-  if (chartPageVisible && chartDataReady) renderChart();
+  if (chartPageVisible && chartDataReady) {
+    renderChart();
+    updateSummaryBoxes();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("✅ Script loaded and DOM ready");
-
-  document.getElementById('toggleSidebar')?.addEventListener('click', () => {
-    document.getElementById('sidebar')?.classList.toggle('hidden');
+  const toggleBtn = document.getElementById('toggleSidebar');
+  toggleBtn?.addEventListener('click', () => {
+    const sidebar = document.getElementById('sidebar');
+    sidebar?.classList.toggle('sidebar-collapsed');
+    toggleBtn.classList.toggle('active');
   });
 
   document.getElementById('btnArticle')?.addEventListener('click', () => showPage('articleMain'));
@@ -38,18 +40,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function loadEmbeddedXMLData() {
   const xmlString = `
-    <crop name="pechay">
-      <entry><time>06:00</time><date>2025-10-27</date><temperature>27.3</temperature><ph>6.9</ph><light>1923</light><moisture>59</moisture></entry>
-      <entry><time>07:00</time><date>2025-10-27</date><temperature>26.9</temperature><ph>6.7</ph><light>1305</light><moisture>47</moisture></entry>
-      <entry><time>08:00</time><date>2025-10-27</date><temperature>27.4</temperature><ph>6.8</ph><light>1199</light><moisture>49</moisture></entry>
-      <entry><time>09:00</time><date>2025-10-27</date><temperature>27.0</temperature><ph>6.5</ph><light>1811</light><moisture>55</moisture></entry>
-      <entry><time>10:00</time><date>2025-10-27</date><temperature>27.5</temperature><ph>6.5</ph><light>1051</light><moisture>58</moisture></entry>
-      <entry><time>11:00</time><date>2025-10-27</date><temperature>26.4</temperature><ph>6.8</ph><light>1309</light><moisture>42</moisture></entry>
-      <entry><time>12:00</time><date>2025-10-27</date><temperature>27.2</temperature><ph>6.8</ph><light>1142</light><moisture>52</moisture></entry>
-      <entry><time>13:00</time><date>2025-10-27</date><temperature>27.5</temperature><ph>6.9</ph><light>1462</light><moisture>54</moisture></entry>
-      <entry><time>14:00</time><date>2025-10-27</date><temperature>24.8</temperature><ph>6.5</ph><light>1149</light><moisture>49</moisture></entry>
-      <entry><time>15:00</time><date>2025-10-27</date><temperature>25.5</temperature><ph>7.0</ph><light>1758</light><moisture>47</moisture></entry>
-    </crop>
+  <crop name="pechay">
+    <entry><time>06:00</time><date>2025-10-27</date><temperature>24.5</temperature><ph>6.2</ph><light>1500</light><moisture>55</moisture></entry>
+    <entry><time>07:00</time><date>2025-10-27</date><temperature>23.8</temperature><ph>6.0</ph><light>1200</light><moisture>52</moisture></entry>
+    <entry><time>08:00</time><date>2025-10-27</date><temperature>25.2</temperature><ph>6.3</ph><light>1650</light><moisture>58</moisture></entry>
+    <entry><time>09:00</time><date>2025-10-27</date><temperature>24.0</temperature><ph>6.1</ph><light>1800</light><moisture>60</moisture></entry>
+    <entry><time>10:00</time><date>2025-10-27</date><temperature>25.0</temperature><ph>6.4</ph><light>1900</light><moisture>50</moisture></entry>
+    <entry><time>11:00</time><date>2025-10-27</date><temperature>22.5</temperature><ph>6.0</ph><light>1350</light><moisture>48</moisture></entry>
+    <entry><time>12:00</time><date>2025-10-27</date><temperature>23.0</temperature><ph>5.9</ph><light>1400</light><moisture>53</moisture></entry>
+    <entry><time>13:00</time><date>2025-10-27</date><temperature>24.2</temperature><ph>6.2</ph><light>1600</light><moisture>57</moisture></entry>
+    <entry><time>14:00</time><date>2025-10-27</date><temperature>25.8</temperature><ph>6.3</ph><light>1700</light><moisture>49</moisture></entry>
+    <entry><time>15:00</time><date>2025-10-27</date><temperature>24.6</temperature><ph>6.1</ph><light>1550</light><moisture>51</moisture></entry>
+    <entry><time>16:00</time><date>2025-10-27</date><temperature>23.5</temperature><ph>6.0</ph><light>1450</light><moisture>54</moisture></entry>
+    <entry><time>17:00</time><date>2025-10-27</date><temperature>22.8</temperature><ph>5.8</ph><light>1300</light><moisture>56</moisture></entry>
+    <entry><time>18:00</time><date>2025-10-27</date><temperature>21.5</temperature><ph>6.2</ph><light>1100</light><moisture>60</moisture></entry>
+    <entry><time>19:00</time><date>2025-10-27</date><temperature>20.2</temperature><ph>6.0</ph><light>1050</light><moisture>59</moisture></entry>
+    <entry><time>20:00</time><date>2025-10-27</date><temperature>19.8</temperature><ph>5.9</ph><light>1000</light><moisture>61</moisture></entry>
+    <entry><time>21:00</time><date>2025-10-27</date><temperature>19.0</temperature><ph>6.1</ph><light>1020</light><moisture>62</moisture></entry>
+    <entry><time>22:00</time><date>2025-10-27</date><temperature>18.5</temperature><ph>6.3</ph><light>1080</light><moisture>60</moisture></entry>
+    <entry><time>23:00</time><date>2025-10-27</date><temperature>18.2</temperature><ph>6.0</ph><light>1150</light><moisture>58</moisture></entry>
+    <entry><time>00:00</time><date>2025-10-28</date><temperature>18.0</temperature><ph>5.7</ph><light>1120</light><moisture>55</moisture></entry>
+    <entry><time>01:00</time><date>2025-10-28</date><temperature>18.3</temperature><ph>6.2</ph><light>1180</light><moisture>53</moisture></entry>
+  </crop>
+
   `;
 
   const data = new window.DOMParser().parseFromString(xmlString, 'text/xml');
@@ -92,11 +105,10 @@ function loadEmbeddedXMLData() {
 
   chartDataReady = true;
   if (chartPageVisible) renderChart();
+  updateSummaryBoxes();
 }
 
 function renderChart() {
-  console.log("📊 Rendering ApexChart...");
-
   const selected = document.querySelector('input[name="parameter"]:checked')?.value || 'all';
   const labels = chartData.times.slice(-50);
   const series = [];
@@ -149,25 +161,56 @@ function renderChart() {
     legend: { position: 'top' }
   };
 
+  const chartContainer = document.querySelector('#cropChart');
+  if (!chartContainer) return;
+
   if (apexChartInstance) {
     apexChartInstance.destroy();
     apexChartInstance = null;
-  }
-
-  const chartContainer = document.querySelector('#cropChart');
-  if (!chartContainer) {
-    console.error("❌ Chart container not found!");
-    return;
   }
 
   apexChartInstance = new ApexCharts(chartContainer, options);
   apexChartInstance.render();
 }
 
-let chartRenderTimeout;
-document.getElementById('parameterSelectorGroup')?.addEventListener('change', () => {
-  if (chartPageVisible && chartDataReady) {
-    clearTimeout(chartRenderTimeout);
-    chartRenderTimeout = setTimeout(renderChart, 200);
-  }
-});
+function checkRange(value, min, max) {
+  return value >= min && value <= max;
+}
+
+function updateSummaryBoxes() {
+  const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+
+  const avgTemp = avg(chartData.temperatures).toFixed(1);
+  const avgMoist = avg(chartData.moisture).toFixed(1);
+  const avgPH = avg(chartData.ph).toFixed(2);
+  const avgLight = avg(chartData.light).toFixed(0);
+
+  const tempBox = document.getElementById('avgTemperature');
+  const moistBox = document.getElementById('avgMoisture');
+  const phLightBox = document.getElementById('avgPHLight');
+
+  tempBox.innerHTML = `
+    <h3>Average Temperature</h3>
+    <p>${avgTemp}°C</p>
+    <p>${checkRange(avgTemp, 18, 26) ? 'Within optimal range' : 'Outside optimal range'}</p>
+  `;
+  tempBox.className = `summary-box ${checkRange(avgTemp, 18, 26) ? 'pass' : 'fail'}`;
+
+  moistBox.innerHTML = `
+    <h3>Average Moisture</h3>
+    <p>${avgMoist}%</p>
+    <p>${checkRange(avgMoist, 45, 65) ? 'Within optimal range' : 'Outside optimal range'}</p>
+  `;
+  moistBox.className = `summary-box ${checkRange(avgMoist, 45, 65) ? 'pass' : 'fail'}`;
+
+  phLightBox.innerHTML = `
+    <h3>Average pH Level & Light Intensity</h3>
+    <p>pH: ${avgPH} | Light: ${avgLight} lux</p>
+    <p>
+      ${checkRange(avgPH, 5.5, 6.5) ? 'pH OK' : 'pH Off'}<br>
+      ${checkRange(avgLight, 1000, 2000) ? 'Light OK' : 'Light Off'}
+    </p>
+  `;
+  phLightBox.className = `summary-box ${checkRange(avgPH, 5.5, 6.5) && checkRange(avgLight, 1000, 2000) ? 'pass' : 'fail'
+    }`;
+}

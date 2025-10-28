@@ -17,6 +17,13 @@
 
 <body>
   <header>
+    <div class="header-left">
+      <button id="toggleSidebar" class="hamburger" aria-label="Toggle sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
     <h1>Hydrophonics</h1>
     <nav>
       <ul class="nav-links">
@@ -29,9 +36,7 @@
 
   <div class="container">
     <aside id="sidebar">
-      <button id="toggleSidebar">Toggle Sidebar</button>
     </aside>
-
     <main id="articleMain" class="page">
       <section>
         <h1>Hydrophonics Monitoring</h1>
@@ -132,6 +137,22 @@
           </div>
         </div>
         <div id="cropChart"></div>
+      </section>
+      <section id="summaryBoxes">
+        <div class="summary-grid">
+          <div class="summary-box optimal">
+            <h3>Optimal Conditions</h3>
+            <ul>
+              <li><strong>Temperature:</strong> 18–26°C</li>
+              <li><strong>Moisture:</strong> 45–65%</li>
+              <li><strong>pH Level:</strong> 5.5–6.5</li>
+              <li><strong>Light:</strong> 1000–2000 lux</li>
+            </ul>
+          </div>
+          <div class="summary-box" id="avgTemperature"></div>
+          <div class="summary-box" id="avgMoisture"></div>
+          <div class="summary-box" id="avgPHLight"></div>
+        </div>
       </section>
     </main>
   </div>
